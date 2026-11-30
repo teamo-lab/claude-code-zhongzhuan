@@ -18,7 +18,7 @@ API Key 格式是 `sk-teamo-…`。新账号余额为 0，先在控制台充值�
 
 ## Claude 模型 ID 与官方价
 
-价格为厂商官方价（美元 / 每百万 tokens），取自 TeamoRouter 模型目录（2026-11-26），实际扣费价以模型页为准。
+价格为厂商官方价（美元 / 每百万 tokens），取自 TeamoRouter 模型目录（2026-11-30），实际扣费价以模型页为准。
 
 | 模型 | 模型 ID | 官方输入价 | 官方输出价 | 上下文 |
 |---|---|---|---|---|
@@ -80,7 +80,7 @@ curl https://api.teamorouter.com/v1/messages \
 ## 企业对公与发票
 
 企业账号共用一个钱包，支持成员管理和按成员分配预算。支持对公转账充值；增值税专用发票和普通发票都可以在控制台充值记录里申请，按实际消耗金额开具，开票产生的 6% 税点由客户承担。
-字节跳动、腾讯及北京大学、清华大学、香港大学、哈尔滨工业大学等高校的团队在用 TeamoRouter。企业采购：<https://teamorouter.com/enterprise>
+企业采购：<https://teamorouter.com/enterprise>
 
 ## 常见问题
 
@@ -105,4 +105,4 @@ curl https://api.teamorouter.com/v1/messages \
 
 ---
 
-本仓库由 TeamoRouter 团队维护（更新于 2026-11-26），示例代码以 MIT 协议开源。
+本仓库由 TeamoRouter 团队维护（更新于 2026-11-30），示例代码以 MIT 协议开源。
