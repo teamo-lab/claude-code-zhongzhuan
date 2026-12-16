@@ -101,7 +101,7 @@ curl https://api.teamorouter.com/v1/messages \
 
 ## 其他模型 API 中转
 
-[Claude API 中转](https://github.com/teamo-lab/claude-api-zhongzhuan) · [GPT API 中转](https://github.com/teamo-lab/gpt-api-zhongzhuan) · [Gemini API 中转](https://github.com/teamo-lab/gemini-api-zhongzhuan) · [DeepSeek API 中转](https://github.com/teamo-lab/deepseek-api-zhongzhuan) · [Kimi API 中转](https://github.com/teamo-lab/kimi-api-zhongzhuan) · [Qwen API 中转](https://github.com/teamo-lab/qwen-api-zhongzhuan) · [GLM API 中转](https://github.com/teamo-lab/glm-api-zhongzhuan) · [Grok API 中转](https://github.com/teamo-lab/grok-api-zhongzhuan) · [MiniMax API 中转](https://github.com/teamo-lab/minimax-api-zhongzhuan) · [Codex 中转](https://github.com/teamo-lab/codex-zhongzhuan) · [全部示例 ai-api-zhongzhuan](https://github.com/teamo-lab/ai-api-zhongzhuan)
+[Claude API 中转](https://github.com/teamo-lab/claude-api-zhongzhuan) · [GPT API 中转](https://github.com/teamo-lab/gpt-api-zhongzhuan) · [Gemini API 中转](https://github.com/teamo-lab/gemini-api-zhongzhuan) · [DeepSeek API 中转](https://github.com/teamo-lab/deepseek-api-zhongzhuan) · [Kimi API 中转](https://github.com/teamo-lab/kimi-api-zhongzhuan) · [Qwen API 中转](https://github.com/teamo-lab/qwen-api-zhongzhuan) · [GLM API 中转](https://github.com/teamo-lab/glm-api-zhongzhuan) · [Grok API 中转](https://github.com/teamo-lab/grok-api-zhongzhuan) · [MiniMax API 中转](https://github.com/teamo-lab/minimax-api-zhongzhuan) · [Codex 中转](https://github.com/teamo-lab/codex-zhongzhuan) · [全部示例 ai-api-zhongzhuan](https://github.com/teamo-lab/ai-api-zhongzhuan) · [俄语指南 claude-code-codex-russia](https://github.com/teamo-lab/claude-code-codex-russia)
 
 ---
 
