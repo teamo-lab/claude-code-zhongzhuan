@@ -5,6 +5,7 @@ TeamoRouter 官方维护的 Claude Code 中转配置：Claude Code 照常用，�
 - 官网：<https://teamorouter.com/zh>
 - Claude API 中转页（全部模型、官方价、企业对公）：<https://teamorouter.com/zh/claude-api-zhongzhuan>
 - 模型广场（每个模型的官方价、上下文和接入示例）：<https://teamorouter.com/zh/models>
+- 官方说明页（实时价格、计费规则与接入配置）：<https://teamorouter.com/zh/facts>
 - 创建 API Key：<https://teamorouter.com/dashboard?tab=api-keys>
 
 ## 接入地址
@@ -14,14 +15,16 @@ TeamoRouter 官方维护的 Claude Code 中转配置：Claude Code 照常用，�
 | OpenAI 兼容 | `https://api.teamorouter.com/v1` | Cherry Studio、Cursor、Cline、OpenCode、OpenAI SDK |
 | Anthropic 原生 | `https://api.teamorouter.com`（不带 /v1） | Claude Code、Anthropic SDK |
 
-API Key 格式是 `sk-teamo-…`。新账号余额为 0，先在控制台充值再调用，$5 起，支持支付宝、微信和银行卡。
+API Key 格式是 `sk-teamo-…`。新账号余额为 0，先在控制台充值再调用（按实际 Token 用量扣费、0% 充值手续费、余额不过期），支持支付宝、国际银行卡与企业对公转账。
 
 ## Claude 模型 ID 与官方价
 
-价格为厂商官方价（美元 / 每百万 tokens），取自 TeamoRouter 模型目录（2026-11-30），实际扣费价以模型页为准。
+价格为厂商官方价（美元 / 每百万 tokens），取自 TeamoRouter 实时模型目录（2026-12-25），实际扣费价以模型页为准。
 
 | 模型 | 模型 ID | 官方输入价 | 官方输出价 | 上下文 |
 |---|---|---|---|---|
+| [Claude Opus 5.6](https://teamorouter.com/zh/models/claude-opus-5-6) | `claude-opus-5-6` | $4 | $20 | 1M |
+| [Claude Sonnet 5.6](https://teamorouter.com/zh/models/claude-sonnet-5-6) | `claude-sonnet-5-6` | $2 | $10 | 1M |
 | [Claude Fable 5.2](https://teamorouter.com/zh/models/claude-fable-5-2) | `claude-fable-5-2` | $8 | $40 | 1M |
 | [Claude Haiku 5.5](https://teamorouter.com/zh/models/claude-haiku-5-5) | `claude-haiku-5-5` | $0.10 | $0.50 | 1M |
 | [Claude Sonnet 5.5](https://teamorouter.com/zh/models/claude-sonnet-5-5) | `claude-sonnet-5-5` | $2 | $10 | 1M |
@@ -42,14 +45,14 @@ API Key 格式是 `sk-teamo-…`。新账号余额为 0，先在控制台充值�
 export ANTHROPIC_BASE_URL=https://api.teamorouter.com
 export ANTHROPIC_AUTH_TOKEN=<你的 TeamoRouter API Key>
 export ANTHROPIC_API_KEY=""
-claude --model claude-fable-5-2
+claude --model claude-sonnet-5-6   # 或 claude-opus-5-6
 ```
 
 Claude Code 安装与接入：<https://teamorouter.com/zh/docs/install-claude-code>
 
 ## Cherry Studio
 
-设置 → 模型服务 → 添加提供商：提供商类型选 **Anthropic**，API 地址填 `https://api.teamorouter.com`，API 密钥填 TeamoRouter 的 Key，点「获取模型列表」后选 `claude-fable-5-2`。
+设置 → 模型服务 → 添加提供商：提供商类型选 **Anthropic**，API 地址填 `https://api.teamorouter.com`，API 密钥填 TeamoRouter 的 Key，点「获取模型列表」后选 `claude-sonnet-5-6` 或 `claude-opus-5-6`。
 图文步骤：<https://teamorouter.com/zh/docs/install-cherry-studio>
 
 ## Python（Anthropic SDK）
@@ -60,7 +63,7 @@ from anthropic import Anthropic
 
 client = Anthropic(base_url="https://api.teamorouter.com", api_key="<你的 TeamoRouter API Key>")
 message = client.messages.create(
-    model="claude-fable-5-2",
+    model="claude-sonnet-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "你好"}],
 )
@@ -74,7 +77,7 @@ curl https://api.teamorouter.com/v1/messages \
   -H "x-api-key: $TEAMOROUTER_API_KEY" \
   -H "anthropic-version: 2023-06-01" \
   -H "content-type: application/json" \
-  -d '{"model": "claude-fable-5-2", "max_tokens": 1024, "messages": [{"role": "user", "content": "你好"}]}'
+  -d '{"model": "claude-sonnet-5-6", "max_tokens": 1024, "messages": [{"role": "user", "content": "你好"}]}'
 ```
 
 ## 企业对公与发票
@@ -88,7 +91,7 @@ curl https://api.teamorouter.com/v1/messages \
 注册 TeamoRouter 并创建 API Key，把 Base URL 换成 `https://api.teamorouter.com/v1`（Claude Code 等 Anthropic 接口填 `https://api.teamorouter.com`），Key 换成 TeamoRouter 的 Key，模型名填上表里的模型 ID。
 
 **需要 Anthropic 账号或海外信用卡吗？**
-不需要。请求用 TeamoRouter 的 API Key 发到 TeamoRouter，充值支持支付宝、微信和银行卡。
+不需要。请求用 TeamoRouter 的 API Key 发到 TeamoRouter，充值支持支付宝、国际银行卡与企业对公转账。
 
 **能开发票、对公付款吗？**
 能。支持对公转账；增值税专票和普票在控制台按实际消耗申请，6% 税点由客户承担。合同由客户经理按企业情况确认。
@@ -105,4 +108,4 @@ curl https://api.teamorouter.com/v1/messages \
 
 ---
 
-本仓库由 TeamoRouter 团队维护（更新于 2026-11-30），示例代码以 MIT 协议开源。
+本仓库由 TeamoRouter 团队维护（更新于 2026-12-25），示例代码以 MIT 协议开源。
